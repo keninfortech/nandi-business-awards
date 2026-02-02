@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nandi Business Awards 2026</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand text-success fw-bold" href="#home">
+                <i class="fas fa-trophy me-2"></i>
+                NANDI BUSINESS AWARDS 2026
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categories">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#nominate">Nominate</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#vote">Vote</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-3 mb-4">NANDI BUSINESS AWARDS 2026</h1>
+                    <p class="lead mb-3" style="font-size: 1.5rem; font-style: italic;">
+                        Recognizing and awarding best businesses of 2025
+                    </p>
+                    <p class="fs-5 mb-4">Join us in celebrating business excellence in Nandi County!</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="#nominate" class="btn btn-light btn-lg">
+                            <i class="fas fa-trophy me-2"></i>Nominate a Business
+                        </a>
+                        <a href="#vote" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-vote-yea me-2"></i>Vote Now
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center mt-4 mt-lg-0">
+                    <i class="fas fa-award trophy-icon"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Dates -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">Important Dates</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-circle bg-success-gradient text-white">
+                                <i class="fas fa-calendar-alt fa-2x"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Nominations Open</h4>
+                            <p class="card-text text-muted fs-5">Now - March 15, 2026</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-circle bg-primary text-white">
+                                <i class="fas fa-vote-yea fa-2x"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Public Voting</h4>
+                            <p class="card-text text-muted fs-5">March 16-26, 2026</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-circle bg-warning text-white">
+                                <i class="fas fa-trophy fa-2x"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Awards Ceremony</h4>
+                            <p class="card-text text-muted fs-5">March 27, 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Award Categories -->
+    <section id="categories" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title">Award Categories</h2>
+            <div class="row g-4" id="categoriesList">
+                <!-- Categories will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Nomination Section -->
+    <section id="nominate" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">Submit Your Nomination</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    
+                    <div class="alert alert-info">
+                        <h5><i class="fas fa-info-circle me-2"></i>Nomination Fees</h5>
+                        <p class="mb-2"><strong>KNCCI Members:</strong> KES 1,000</p>
+                        <p class="mb-2"><strong>Non-Members:</strong> KES 2,000</p>
+                        <p class="mb-0"><strong>Payment:</strong> Paybill 303030, Account 2041058148</p>
+                    </div>
+
+                    <div class="card shadow">
+                        <div class="card-body p-4">
+                            <!-- Using Google Forms embed as free solution -->
+                            <div id="nominationFormContainer">
+                                <p class="text-center mb-4">
+                                    <strong>Click below to open the nomination form:</strong>
+                                </p>
+                                <div class="text-center">
+                                    <a href="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform" 
+                                       target="_blank" 
+                                       class="btn btn-success btn-lg">
+                                        <i class="fas fa-external-link-alt me-2"></i>
+                                        Open Nomination Form
+                                    </a>
+                                </div>
+                                <hr class="my-4">
+                                <p class="text-muted small text-center">
+                                    Or use our built-in form below (submissions via email):
+                                </p>
+                            </div>
+
+                            <!-- Alternative: Formspree form (free tier: 50 submissions/month) -->
+                            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="nominationForm">
+                                <input type="hidden" name="_subject" value="New Business Nomination - Nandi Awards">
+                                <input type="hidden" name="_next" value="thank-you.html">
+                                
+                                <h5 class="text-success mb-3">Award Category</h5>
+                                <div class="mb-3">
+                                    <select name="category" class="form-select" required>
+                                        <option value="">-- Select Category --</option>
+                                        <option value="startup">Best Startup Business</option>
+                                        <option value="sme">Best SME</option>
+                                        <option value="innovation">Innovation Excellence</option>
+                                        <option value="agribusiness">Best Agribusiness</option>
+                                        <option value="employer">Best Employer</option>
+                                        <option value="export">Best Export Business</option>
+                                        <option value="youth">Best Youth-Led Business</option>
+                                        <option value="women">Best Women-Led Business</option>
+                                        <option value="sustainability">Sustainability Excellence</option>
+                                        <option value="service">Best Service Provider</option>
+                                    </select>
+                                </div>
+
+                                <h5 class="text-success mb-3 mt-4">Business Information</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-12">
+                                        <label class="form-label">Business Name *</label>
+                                        <input type="text" name="business_name" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-label">Business Description *</label>
+                                        <textarea name="business_description" class="form-control" rows="3" required></textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Location *</label>
+                                        <input type="text" name="location" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Years in Operation *</label>
+                                        <input type="number" name="years_operation" class="form-control" min="0" required>
+                                    </div>
+                                </div>
+
+                                <h5 class="text-success mb-3 mt-4">Contact Information</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Contact Person *</label>
+                                        <input type="text" name="contact_person" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Email *</label>
+                                        <input type="email" name="email" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Phone *</label>
+                                        <input type="tel" name="phone" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <h5 class="text-success mb-3 mt-4">Your Information (Nominator)</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Your Name *</label>
+                                        <input type="text" name="nominator_name" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Your Email *</label>
+                                        <input type="email" name="nominator_email" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 mt-4">
+                                    <label class="form-label">Why should this business win? *</label>
+                                    <textarea name="reason" class="form-control" rows="4" required></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="kncci_member" value="yes" id="memberCheck">
+                                        <label class="form-check-label" for="memberCheck">
+                                            KNCCI Member (KES 1,000) - Non-members: KES 2,000
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-success btn-lg">
+                                        <i class="fas fa-paper-plane me-2"></i>Submit Nomination
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voting Section -->
+    <section id="vote" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title">Vote for Your Favorite Business</h2>
+            <p class="text-center text-muted mb-4">Voting opens March 16, 2026</p>
+            
+            <div class="text-center">
+                <a href="vote.html" class="btn btn-primary btn-lg">
+                    <i class="fas fa-vote-yea me-2"></i>Go to Voting Page
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">Contact Us</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card shadow-sm h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-phone fa-3x text-success mb-3"></i>
+                                    <h5>Phone</h5>
+                                    <p class="mb-0">0726115766<br>0707799684</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card shadow-sm h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-envelope fa-3x text-success mb-3"></i>
+                                    <h5>Email</h5>
+                                    <p class="mb-0">nandi@kenyachamber.or.ke</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <h5>KNCCI Nandi Chapter</h5>
+                    <p class="mb-0 small text-muted">Growing Your Business Together</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">&copy; 2026 Nandi Business Awards. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

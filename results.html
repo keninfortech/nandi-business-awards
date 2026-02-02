@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Results - Nandi Business Awards 2026</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .position-badge {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .position-1 { background: linear-gradient(135deg, #FFD700, #FFA500); color: white; }
+        .position-2 { background: linear-gradient(135deg, #C0C0C0, #A0A0A0); color: white; }
+        .position-3 { background: linear-gradient(135deg, #CD7F32, #8B4513); color: white; }
+        .crown-icon { font-size: 2rem; color: #FFD700; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand text-success fw-bold" href="index.html">
+                <i class="fas fa-trophy me-2"></i>
+                NANDI BUSINESS AWARDS 2026
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="vote.html">Vote</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="results.html">Results</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </nav>
+
+    <section class="py-5 bg-dark text-white">
+        <div class="container text-center">
+            <h1 class="display-4 mb-3">
+                <i class="fas fa-chart-bar me-3"></i>
+                Live Voting Results
+            </h1>
+            <p class="lead">See who's leading in each category</p>
+            <div class="mt-3">
+                <span class="badge bg-success fs-5 px-4 py-2">
+                    <i class="fas fa-users me-2"></i>
+                    <span id="totalVotes">0</span> total votes cast
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="alert alert-info">
+                <h5><i class="fas fa-info-circle me-2"></i>Demo Mode</h5>
+                <p class="mb-0">This is a demonstration using local browser storage. In production, results would come from a database.</p>
+            </div>
+
+            <div id="resultsContainer">
+                <!-- Loaded by JavaScript -->
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="vote.html" class="btn btn-success btn-lg">
+                    <i class="fas fa-vote-yea me-2"></i>Cast Your Vote
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <h5>KNCCI Nandi Chapter</h5>
+                    <p class="mb-0 small text-muted">Growing Your Business Together</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">&copy; 2026 Nandi Business Awards</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/voting.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadResults();
+        });
+
+        function loadResults() {
+            const votes = JSON.parse(localStorage.getItem('votes') || '[]');
+            const container = document.getElementById('resultsContainer');
+            
+            // Update total votes
+            document.getElementById('totalVotes').textContent = votes.length;
+
+            let html = '';
+
+            // Get categories with votes
+            const categoriesWithVotes = Object.keys(nominees);
+
+            categoriesWithVotes.forEach(categoryId => {
+                const category = window.AwardsApp.categories.find(c => c.id === parseInt(categoryId));
+                if (!category) return;
+
+                // Count votes for nominees in this category
+                const results = nominees[categoryId].map(nominee => {
+                    const voteCount = votes.filter(v => v.nomineeId === nominee.id).length;
+                    return { ...nominee, voteCount };
+                }).sort((a, b) => b.voteCount - a.voteCount);
+
+                const totalCategoryVotes = results.reduce((sum, r) => sum + r.voteCount, 0);
+
+                html += `
+                    <div class="mb-5">
+                        <div class="bg-success text-white p-4 rounded mb-4">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                                <div>
+                                    <h2 class="mb-1">
+                                        <i class="fas ${category.icon} me-2"></i>
+                                        ${category.name}
+                                    </h2>
+                                    <p class="mb-0 opacity-75">${category.description}</p>
+                                </div>
+                                <div class="bg-white text-dark rounded px-3 py-2">
+                                    <strong>${totalCategoryVotes}</strong> votes
+                                </div>
+                            </div>
+                        </div>
+                `;
+
+                if (results.length > 0 && results[0].voteCount > 0) {
+                    // Show top 3
+                    html += '<div class="row g-4 mb-4">';
+                    
+                    if (results.length >= 2) {
+                        html += `
+                            <div class="col-md-4 order-md-1">
+                                <div class="card shadow h-100">
+                                    <div class="card-body text-center">
+                                        <div class="position-badge position-2 mb-3">2</div>
+                                        <h5>${results[1].name}</h5>
+                                        <p class="text-muted small">${results[1].location}</p>
+                                    </div>
+                                    <div class="card-footer bg-light text-center">
+                                        <h4 class="text-secondary mb-0">${results[1].voteCount} votes</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    html += `
+                        <div class="col-md-4 order-md-2">
+                            <div class="card shadow-lg h-100" style="border: 3px solid #FFD700;">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-crown crown-icon mb-2"></i>
+                                    <div class="position-badge position-1 mb-3">1</div>
+                                    <h4>${results[0].name}</h4>
+                                    <p class="text-muted small">${results[0].location}</p>
+                                </div>
+                                <div class="card-footer bg-warning text-white text-center">
+                                    <h3 class="mb-0">${results[0].voteCount} votes</h3>
+                                    <strong>LEADING</strong>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    if (results.length >= 3) {
+                        html += `
+                            <div class="col-md-4 order-md-3">
+                                <div class="card shadow h-100">
+                                    <div class="card-body text-center">
+                                        <div class="position-badge position-3 mb-3">3</div>
+                                        <h5>${results[2].name}</h5>
+                                        <p class="text-muted small">${results[2].location}</p>
+                                    </div>
+                                    <div class="card-footer bg-light text-center">
+                                        <h4 class="mb-0" style="color: #CD7F32;">${results[2].voteCount} votes</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    html += '</div>';
+
+                    // Show rest if any
+                    if (results.length > 3) {
+                        html += '<h5 class="mb-3">Other Contenders</h5><div class="card"><div class="list-group list-group-flush">';
+                        results.slice(3).forEach((result, index) => {
+                            html += `
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="position-badge bg-secondary text-white me-3" style="width: 40px; height: 40px; font-size: 1rem;">
+                                                ${index + 4}
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-0">${result.name}</h6>
+                                                <small class="text-muted">${result.location}</small>
+                                            </div>
+                                        </div>
+                                        <h5 class="mb-0 text-success">${result.voteCount} votes</h5>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        html += '</div></div>';
+                    }
+                } else {
+                    html += '<div class="alert alert-info">No votes yet in this category.</div>';
+                }
+
+                html += '</div>';
+            });
+
+            if (votes.length === 0) {
+                html = '<div class="alert alert-warning text-center"><h5>No votes recorded yet</h5><p class="mb-0">Be the first to vote!</p></div>';
+            }
+
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
